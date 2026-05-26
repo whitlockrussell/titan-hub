@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Titan Network — Sales Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9960C;--gold-light:#F0C040;--gold-pale:#C9960C18;
+  --bg:#0F0F0F;--bg-card:#1A1A1A;--bg-card2:#222;
+  --border:#2A2A2A;--border-gold:#C9960C55;
+  --text:#E8E8E8;--text-muted:#888;--text-gold:#F0C040;
+}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;line-height:1.6;min-height:100vh}
+a{text-decoration:none;color:inherit}
+.page{display:none}.page.active{display:block}
+
+/* ── NAV ── */
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:52px;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100;gap:8px;flex-wrap:nowrap}
+.nav-logo{display:flex;align-items:center;gap:8px;cursor:pointer;flex-shrink:0}
+.nav-logo img{height:24px;width:auto}
+.nav-logo-text{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--text-gold);letter-spacing:0.06em;white-space:nowrap}
+.nav-items{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-items::-webkit-scrollbar{display:none}
+.nav-btn{font-size:12px;font-weight:500;color:var(--text-muted);padding:5px 9px;border-radius:5px;cursor:pointer;border:none;background:transparent;font-family:inherit;transition:color .12s;white-space:nowrap}
+.nav-btn:hover{color:var(--text)}
+.nav-btn.active{color:var(--text-gold)}
+.nav-apply{background:var(--gold);color:#0F0F0F;font-size:12px;font-weight:700;padding:6px 14px;border-radius:5px;border:none;font-family:inherit;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block;flex-shrink:0;transition:background .12s}
+.nav-apply:hover{background:var(--gold-light)}
+
+/* ── SHARED ── */
+.wrap{max-width:760px;margin:0 auto;padding:0 1.5rem}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:0.875rem}
+.page-h1{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:700;line-height:1.05;text-transform:uppercase;color:#fff;margin-bottom:1rem;letter-spacing:0.02em}
+.page-h1 em{color:var(--text-gold);font-style:normal}
+.page-h2{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;text-transform:uppercase;color:#fff;margin-bottom:0.75rem;letter-spacing:0.02em}
+.page-h2 em{color:var(--text-gold);font-style:normal}
+.lead{font-size:15px;color:var(--text-muted);line-height:1.75;margin-bottom:1.25rem;max-width:580px}
+.body-text{font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:1rem}
+.section{padding:2.25rem 0;border-bottom:1px solid var(--border)}
+.section:last-child{border-bottom:none}
+.divider{width:36px;height:2px;background:var(--gold);margin:1.5rem 0}
+.btn-gold{background:var(--gold);color:#0F0F0F;font-size:14px;font-weight:700;padding:12px 26px;border-radius:6px;border:none;font-family:'Barlow',sans-serif;cursor:pointer;letter-spacing:0.03em;text-decoration:none;display:inline-block;transition:background .15s}
+.btn-gold:hover{background:var(--gold-light);color:#0F0F0F}
+.btn-outline{background:transparent;color:var(--text);font-size:14px;font-weight:500;padding:12px 26px;border-radius:6px;border:1px solid var(--border);font-family:'Barlow',sans-serif;cursor:pointer;text-decoration:none;display:inline-block;transition:border-color .15s}
+.btn-outline:hover{border-color:var(--gold);color:var(--text-gold)}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.5rem}
+
+/* ── PROOF BAR ── */
+.proof-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:1.75rem 0}
+.proof-item{background:var(--bg-card);padding:0.875rem 1rem}
+.proof-num{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;color:var(--text-gold);margin-bottom:2px}
+.proof-label{font-size:11px;color:var(--text-muted);line-height:1.4}
+
+/* ── CARDS ── */
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:1.25rem}
+.card.gold-border{border-color:var(--border-gold)}
+.card-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1.25rem 0}
+.card-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.25rem 0}
+
+/* ── FIT GRID ── */
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:1.25rem 0}
+.fit-col{background:var(--bg-card);padding:1.25rem}
+.fit-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.09em;margin-bottom:0.875rem}
+.fit-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text-muted);margin-bottom:8px;line-height:1.5}
+.fit-item:last-child{margin-bottom:0}
+.fit-item i{font-size:14px;flex-shrink:0;margin-top:1px}
+
+/* ── COMPONENT ROWS ── */
+.comp-list{border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:1.25rem 0}
+.comp-row{display:grid;grid-template-columns:38px 1fr;gap:1rem;padding:1.125rem;border-bottom:1px solid var(--border);align-items:flex-start}
+.comp-row:last-child{border-bottom:none}
+.comp-icon{width:34px;height:34px;background:var(--bg-card2);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.comp-icon i{font-size:16px;color:var(--text-gold)}
+.comp-name{font-size:14px;font-weight:600;color:#fff;margin-bottom:3px}
+.comp-what{font-size:13px;color:var(--text-muted);line-height:1.6}
+.comp-note{font-size:12px;color:var(--text-muted);padding:7px 10px;background:var(--bg-card2);border-left:2px solid var(--border-gold);margin-top:7px;line-height:1.55}
+.comp-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;display:inline-block;margin-top:6px;background:var(--gold);color:#0F0F0F}
+.comp-tag.muted{background:var(--bg-card2);color:var(--text-muted);border:1px solid var(--border);font-weight:500}
+
+/* ── WORKPARTIES ── */
+.wp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:1.25rem 0}
+.wp{background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:0.875rem 1rem;display:flex;gap:10px;align-items:flex-start}
+.wp i{font-size:15px;color:var(--gold);flex-shrink:0;margin-top:1px}
+.wp-name{font-size:13px;font-weight:600;color:#fff;margin-bottom:2px}
+.wp-desc{font-size:12px;color:var(--text-muted);line-height:1.5}
+
+/* ── ONBOARDING ── */
+.onboard{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:1.25rem 0}
+.step{background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:0.875rem}
+.step-time{font-size:10px;font-weight:700;color:var(--gold);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.08em}
+.step-text{font-size:12px;color:var(--text-muted);line-height:1.5}
+.step.highlight{border-color:var(--border-gold)}
+
+/* ── RESULTS ── */
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1.25rem 0}
+.result{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:1.25rem}
+.result-num{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;color:var(--text-gold);margin-bottom:4px}
+.result-desc{font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:6px}
+.result-attr{font-size:11px;color:var(--text-muted);opacity:0.7}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:1.25rem 0}
+.testi{background:var(--bg-card);border:1px solid var(--border-gold);border-radius:8px;padding:1.125rem}
+.testi-stars{color:var(--gold);font-size:11px;margin-bottom:7px}
+.testi-quote{font-size:13px;color:var(--text);line-height:1.7;margin-bottom:8px;font-style:italic}
+.testi-attr{font-size:11px;color:var(--text-muted)}
+
+/* ── GROUPS ── */
+.groups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:1.25rem 0}
+.group{background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1rem}
+.group-rev{font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px}
+.group-name{font-size:13px;font-weight:600;color:#fff;margin-bottom:4px}
+.group-desc{font-size:12px;color:var(--text-muted);line-height:1.5}
+
+/* ── CHINA RESULTS ── */
+.china-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.25rem 0}
+.china-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:1.25rem}
+.china-name{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;color:var(--text-muted);margin-bottom:5px}
+.china-num{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;color:var(--text-gold);margin-bottom:5px}
+.china-desc{font-size:12px;color:var(--text-muted);line-height:1.55}
+
+/* ── PPC CARDS ── */
+.ppc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.25rem 0}
+.ppc-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:1.25rem}
+.ppc-card.current{border-color:var(--border-gold)}
+.ppc-era{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:8px;background:var(--bg-card2);color:var(--text-muted)}
+.ppc-card.current .ppc-era{background:var(--gold);color:#0F0F0F}
+.ppc-v{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:2px}
+.ppc-period{font-size:11px;color:var(--text-muted);margin-bottom:10px}
+.ppc-item{font-size:12px;color:var(--text-muted);margin-bottom:5px;display:flex;align-items:flex-start;gap:6px;line-height:1.5}
+.ppc-item i{font-size:12px;flex-shrink:0;margin-top:2px;color:var(--text-muted)}
+.ppc-card.current .ppc-item i{color:var(--gold)}
+
+/* ── AI COMPARE ── */
+.ai-compare{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:1.25rem 0}
+.ai-col{background:var(--bg-card);padding:1.25rem}
+.ai-col-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.09em;margin-bottom:0.875rem;display:flex;align-items:center;gap:6px}
+.ai-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text-muted);margin-bottom:8px;line-height:1.5}
+.ai-item i{font-size:13px;flex-shrink:0;margin-top:1px}
+
+/* ── COMPARE TABLE ── */
+.compare-table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:13px}
+.compare-table th{background:var(--bg-card2);color:var(--text-muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+.compare-table th:first-child{width:40%}
+.compare-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text-muted)}
+.compare-table td:first-child{font-weight:500;color:var(--text)}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table .section-row td{background:var(--bg-card2);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);padding:6px 12px}
+.check{color:#4CAF50;font-size:15px}
+.dash{color:var(--border);font-size:15px}
+.compare-wrap{border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:1.25rem 0}
+
+/* ── LITE NOTE ── */
+.lite-note{background:var(--bg-card2);border:1px solid var(--border-gold);border-radius:8px;padding:1.25rem 1.5rem;margin:1.5rem 0}
+.lite-note-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:8px}
+.lite-note-text{font-size:14px;color:var(--text-muted);line-height:1.7}
+
+/* ── QUALIFIER ── */
+.qualifier{display:inline-block;font-size:12px;font-weight:600;color:var(--gold);background:var(--gold-pale);border:1px solid var(--border-gold);padding:6px 16px;border-radius:20px;margin-bottom:1.75rem;letter-spacing:0.04em}
+
+/* ── HOME OFFERS ── */
+.home-offers{display:grid;gap:8px;margin:1.5rem 0}
+.home-offer{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:1.125rem 1.5rem;cursor:pointer;transition:border-color .15s,background .15s;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center}
+.home-offer:hover{border-color:var(--gold);background:var(--bg-card2)}
+.home-offer.featured{border-color:var(--border-gold)}
+.home-offer-inner{display:flex;align-items:center;gap:12px}
+.home-offer-icon{width:38px;height:38px;border-radius:7px;background:var(--bg-card2);border:1px solid var(--border-gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.home-offer-icon i{font-size:18px;color:var(--text-gold)}
+.offer-badge{font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:2px 7px;border-radius:4px;display:inline-block;margin-bottom:4px;background:var(--gold);color:#0F0F0F}
+.offer-badge.muted{background:var(--bg-card2);color:var(--text-muted);border:1px solid var(--border);font-weight:500}
+.home-offer-name{font-size:15px;font-weight:600;color:#fff;margin-bottom:2px}
+.home-offer-desc{font-size:13px;color:var(--text-muted);line-height:1.5}
+.home-offer-arrow{color:var(--gold);font-size:18px}
+
+/* ── TRUST CHIPS ── */
+.trust-bar{padding:1.25rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:0}
+.trust-chips{display:flex;gap:8px;flex-wrap:wrap}
+.trust-chip{font-size:12px;color:var(--text-muted);padding:5px 12px;border-radius:20px;border:1px solid var(--border)}
+
+/* ── FOOTER ── */
+.footer{padding:1.25rem 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-links{display:flex;gap:14px;flex-wrap:wrap}
+.footer-link{font-size:12px;color:var(--text-muted);text-decoration:none;cursor:pointer;transition:color .15s;background:none;border:none;font-family:inherit}
+.footer-link:hover{color:var(--text-gold)}
+.footer-copy{font-size:12px;color:var(--text-muted)}
+
+/* ── HONEST BOX ── */
+.honest{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:1.25rem 1.5rem;margin:1.25rem 0}
+.honest p{font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:0.75rem}
+.honest p:last-child{margin-bottom:0}
+
+/* ── COMMIT ── */
+.commit-list{display:grid;gap:8px;margin:1.25rem 0}
+.commit{display:flex;align-items:flex-start;gap:12px;padding:1rem 1.25rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+.commit i{font-size:18px;color:var(--text-muted);flex-shrink:0;margin-top:1px}
+.commit-bold{font-size:13px;font-weight:600;color:#fff;display:block;margin-bottom:2px}
+.commit-text{font-size:13px;color:var(--text-muted);line-height:1.65}
+
+/* ── AEO BOX ── */
+.aeo-box{background:var(--bg-card);border:1px solid var(--border-gold);border-radius:8px;padding:1.5rem;margin:1.25rem 0}
+.aeo-num{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:700;color:var(--text-gold);margin-bottom:4px}
+.aeo-label{font-size:12px;color:var(--text-muted);margin-bottom:1rem}
+
+/* ── ACCESS BOX ── */
+.access-box{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:1.25rem 1.5rem;margin:1.25rem 0}
+.access-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text-muted);margin-bottom:8px;line-height:1.5}
+.access-item:last-child{margin-bottom:0}
+.access-item i{font-size:14px;color:#4CAF50;flex-shrink:0;margin-top:1px}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ NAV ═══════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <img src="https://titannetwork.com/wp-content/uploads/2025/06/Titan-Logo.png" alt="Titan" onerror="this.style.display='none'"/>
+    <span class="nav-logo-text">TITAN NETWORK</span>
+  </div>
+  <div class="nav-items">
+    <button class="nav-btn" id="nav-home" onclick="showPage('home')">Home</button>
+    <button class="nav-btn" id="nav-omni" onclick="showPage('omni')">Titan Omni</button>
+    <button class="nav-btn" id="nav-amazon" onclick="showPage('amazon')">Titan Amazon</button>
+    <button class="nav-btn" id="nav-tiktok" onclick="showPage('tiktok')">TikTok Shop</button>
+    <button class="nav-btn" id="nav-ai" onclick="showPage('ai')">Titan AI</button>
+    <button class="nav-btn" id="nav-china" onclick="showPage('china')">China Magic</button>
+    <button class="nav-btn" id="nav-compare" onclick="showPage('compare')">Compare</button>
+  </div>
+  <a class="nav-apply" href="https://discover.titannetwork.com/enrol" target="_blank">Apply now</a>
+</nav>
+
+<!-- ═══════════════════════════════════════ HOME ═══════════════════════════════════════ -->
+<div class="page active" id="page-home">
+<div class="wrap">
+
+  <div class="section" style="padding-top:3rem;text-align:center">
+    <div class="eyebrow">Titan Network</div>
+    <div class="page-h1" style="font-size:48px">The operating system<br>for <em>omni-channel</em><br>ecommerce operators.</div>
+    <p class="lead" style="margin:0 auto 1rem;text-align:center;max-width:460px">Amazon. TikTok Shop. Shopify. Built and run by operators running their own brands from 6 to mid 8 figures.</p>
+    <div class="qualifier">For Amazon sellers doing 6 to 8 figures</div>
+    <div class="cta-row" style="justify-content:center;margin-top:0">
+      <a class="btn-gold" href="https://discover.titannetwork.com/enrol" target="_blank">Apply to Titan →</a>
+      <a class="btn-outline" href="https://api.leadconnectorhq.com/widget/bookings/titan-network-intro" target="_blank">Book a call first</a>
+    </div>
+    <div class="proof-bar" style="max-width:600px;margin:1.75rem auto 0">
+      <div class="proof-item"><div class="proof-num">$7.5M+</div><div class="proof-label">Owned brand revenue YTD 2026 · 74.6% CM1</div></div>
+      <div class="proof-item"><div class="proof-num">$1B+</div><div class="proof-label">Collective member sales</div></div>
+      <div class="proof-item"><div class="proof-num">4.6★</div><div class="proof-label">336 Trustpilot reviews</div></div>
+      <div class="proof-item"><div class="proof-num">14</div><div class="proof-label">Active operator leaders</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">The offers</div>
+    <div class="page-h2">Find your program.</div>
+    <p class="body-text" style="margin-bottom:1.5rem">Click any offer to see exactly what's included, who it's for, and what joining looks like. Every program includes Titan AI, Titan Tools, weekly huddles, workparties, and an onboarding 1:1 strategy session.</p>
+    <div class="home-offers">
+      <div class="home-offer featured" onclick="showPage('omni')">
+        <div class="home-offer-inner">
+          <div class="home-offer-icon"><i class="ti ti-circle-check"></i></div>
+          <div>
+            <span class="offer-badge">Flagship · full ecosystem</span>
+            <div class="home-offer-name">Titan Omni</div>
+            <div class="home-offer-desc">Amazon + TikTok Shop + Shopify + Titan AI + China Magic + annual mastermind + quarterly 1:1s. Also available without events as Titan Lite.</div>
+          </div>
+        </div>
+        <div class="home-offer-arrow"><i class="ti ti-arrow-right"></i></div>
+      </div>
+      <div class="home-offer" onclick="showPage('amazon')">
+        <div class="home-offer-inner">
+          <div class="home-offer-icon"><i class="ti ti-brand-amazon"></i></div>
+          <div>
+            <span class="offer-badge muted">Amazon · Shopify</span>
+            <div class="home-offer-name">Titan Amazon</div>
+            <div class="home-offer-desc">Full Amazon and Shopify scaling system. PPC 3.0 framework, TitanOS playbook, weekly huddles by revenue group, 8 workparties, Titan AI.</div>
+          </div>
+        </div>
+        <div class="home-offer-arrow"><i class="ti ti-arrow-right"></i></div>
+      </div>
+      <div class="home-offer" onclick="showPage('tiktok')">
+        <div class="home-offer-inner">
+          <div class="home-offer-icon"><i class="ti ti-brand-tiktok"></i></div>
+          <div>
+            <span class="offer-badge muted">TikTok Shop</span>
+            <div class="home-offer-name">Titan TikTok Shop</div>
+            <div class="home-offer-desc">Dedicated TikTok Shop program. Own playbook, own workparties, own masterclass library. Not repurposed Amazon content.</div>
+          </div>
+        </div>
+        <div class="home-offer-arrow"><i class="ti ti-arrow-right"></i></div>
+      </div>
+    </div>
+    <button class="footer-link" style="font-size:13px;text-decoration:underline;padding:0" onclick="showPage('compare')">Not sure which fits? Compare all offers side by side →</button>
+  </div>
+
+  <div class="trust-bar section" style="padding:1.5rem 0">
+    <div class="trust-chips">
+      <span class="trust-chip">Verified active brand owners only</span>
+      <span class="trust-chip">Pricing tailored on the call</span>
+      <span class="trust-chip">14-day money-back guarantee</span>
+      <span class="trust-chip">Payment plans available</span>
+      <span class="trust-chip">Not for pre-launch sellers</span>
+    </div>
+  </div>
+
+  <div class="section" style="padding:2.5rem 0;text-align:center">
+    <div class="page-h2">Not sure where <em>to start?</em></div>
+    <p class="body-text" style="max-width:400px;margin:0 auto 1.5rem">Book a 30-minute call. We'll look at where you are, what you're building, and which program — if any — is the right fit. If it isn't, we'll tell you that.</p>
+    <div class="cta-row" style="justify-content:center">
+      <a class="btn-gold" href="https://api.leadconnectorhq.com/widget/bookings/titan-network-intro" target="_blank">Book a call →</a>
+      <a class="btn-outline" href="https://titannetwork.com/" target="_blank">Visit titannetwork.com</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-links">
+      <a class="footer-link" href="https://titannetwork.com/" target="_blank">titannetwork.com</a>
+      <a class="footer-link" href="https://discover.titannetwork.com/enrol" target="_blank">Apply</a>
+      <a class="footer-link" href="https://api.leadconnectorhq.com/widget/bookings/titan-network-intro" target="_blank">Book a call</a>
+      <a class="footer-link" href="https://chinamagictrip.com/" target="_blank">China Magic</a>
+    </div>
+    <div class="footer-copy">© Titan Network</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ OMNI ═══════════════════════════════════════ -->
+<div class="page" id="page-omni">
+<div class="wrap">
+
+  <div class="section" style="padding-top:2.5rem">
+    <div class="eyebrow">Titan Omni</div>
+    <div class="page-h1">One membership.<br><em>Every channel.</em><br>Complete infrastructure.</div>
+    <p class="lead">Titan Omni is the full ecosystem — Amazon, TikTok Shop, Shopify, China Magic, the annual mastermind, and quarterly 1:1 strategy sessions. Built for operators who are done half-solving the problem.</p>
+    <p class="lead" style="margin-bottom:0">This page covers exactly what's included, what it demands, and what joining looks like.</p>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Who it's for</div>
+    <div class="page-h2">Be honest <em>with yourself.</em></div>
+    <div class="fit-grid">
+      <div class="fit-col">
+        <div class="fit-label" style="color:#4CAF50">Good fit</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Active Amazon brand — generating consistent revenue</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Want Amazon, TikTok Shop, and Shopify in one system</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Want China sourcing and direct supplier access</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Will attend events and run quarterly 90-day plans</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Building toward exit, diversification, or real scale</div>
+      </div>
+      <div class="fit-col">
+        <div class="fit-label" style="color:var(--text-muted)">Not the right fit</div>
+        <div class="fit-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Pre-revenue or pre-launch</div>
+        <div class="fit-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Looking for a course to watch passively</div>
+        <div class="fit-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Want Amazon only — Titan Amazon is the right program</div>
+        <div class="fit-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Service providers, aggregators, or consultants</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">What's included</div>
+    <div class="page-h2">Every component, <em>explained clearly.</em></div>
+    <div class="comp-list">
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-brand-amazon"></i></div>
+        <div>
+          <div class="comp-name">Titan Amazon — including Shopify</div>
+          <div class="comp-what">Full Amazon and Shopify scaling system. PPC 3.0, TitanOS playbook, weekly huddles by revenue group, 8 workparties, masterclass library.</div>
+          <div class="comp-note">Twice-weekly huddles with your peer group. Your group leader is an active operator — not a coach hired to moderate.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-brand-tiktok"></i></div>
+        <div>
+          <div class="comp-name">Titan TikTok Shop</div>
+          <div class="comp-what">Dedicated TikTok Shop program — own TitanOS playbook, own workparties, own masterclass library. Not Amazon content repurposed for TikTok.</div>
+          <div class="comp-note">Your competitors generating 30–50% more demand on Amazon moved to TikTok Shop first. This is the playbook they're running.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-cpu"></i></div>
+        <div>
+          <div class="comp-name">Titan AI + Titan Tools</div>
+          <div class="comp-what">Live API connection to your Amazon store. Reads your actual PPC, TACoS, wasted spend, rank, and conversion. Executes within Titan's operator frameworks. Full team access included.</div>
+          <div class="comp-note">Not generic AI advice — your account, your numbers, your frameworks. Your team operates from the same intelligence without you in the room.</div>
+          <span class="comp-tag muted">Same access across all Titan programs</span>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-plane"></i></div>
+        <div>
+          <div class="comp-name">China Magic — Canton Fair sourcing trip</div>
+          <div class="comp-what">12-day sourcing, manufacturing, and mastermind trip to the Canton Fair. Led by experts who have sourced 10,000+ products for Google, NBA, IKEA, and Tesco. Direct factory visits, COGS negotiation, product development on site.</div>
+          <div class="comp-note">Next trip: October 23 – November 4, 2026. Included in Omni — significant saving vs. purchasing separately. Also available à la carte at chinamagictrip.com.</div>
+          <span class="comp-tag">Omni exclusive inclusion</span>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-trophy"></i></div>
+        <div>
+          <div class="comp-name">Annual mastermind event</div>
+          <div class="comp-what">Titan-only annual event. Intensive workshops, peer-to-peer strategy, operator-led discussions on what's working now. Greece 2026 is next. Members only — not a public conference.</div>
+          <div class="comp-note">Dan and the leaders facilitate. The format is collaborative — you're working through your actual business challenges with operators at your level.</div>
+          <span class="comp-tag">Omni exclusive</span>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-refresh"></i></div>
+        <div>
+          <div class="comp-name">Quarterly 1:1 strategy sessions</div>
+          <div class="comp-what">Four times per year with your Titan leader — matched to your revenue stage. Build your 90-day execution plan each quarter. This is the most exclusive component of Omni.</div>
+          <div class="comp-note">The plan feeds directly into Titan AI — your team operates from the same priorities without manual relay. Members who run consistent 90-day cycles compound results significantly faster.</div>
+          <span class="comp-tag">Omni exclusive · 4× per year</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">What it demands</div>
+    <div class="page-h2">What active participation <em>looks like.</em></div>
+    <div class="commit-list">
+      <div class="commit"><i class="ti ti-calendar"></i><div><span class="commit-bold">Weekly huddles and workparties</span><span class="commit-text">Show up to your peer group and the workparties relevant to your current bottleneck. The program compounds with engagement — it does not deliver value passively.</span></div></div>
+      <div class="commit"><i class="ti ti-chart-line"></i><div><span class="commit-bold">Running the 90-day plan</span><span class="commit-text">The quarterly 1:1 produces a plan. That plan only works if you execute against it. Members who use Titan as an operating system — not a resource — get materially better outcomes.</span></div></div>
+      <div class="commit"><i class="ti ti-plane"></i><div><span class="commit-bold">China Magic and mastermind attendance</span><span class="commit-text">These are included because they consistently produce the highest-leverage outcomes. You get the most from Omni when you use everything in it.</span></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Results</div>
+    <div class="page-h2">Specific outcomes. <em>Real numbers.</em></div>
+    <p class="body-text">The operators coaching you run a mid eight-figure brand portfolio — 20% contribution margin across hundreds of SKUs in 2026.</p>
+    <div class="result-grid">
+      <div class="result"><div class="result-num">$400,000</div><div class="result-desc">Kept in business after China Magic. Brad reduced COGS $1/unit on 400,000 units ordered per year.</div><div class="result-attr">Brad · China Magic member</div></div>
+      <div class="result"><div class="result-num">176% YoY</div><div class="result-desc">Revenue growth in 12 months. From $500k to $1.3M implementing Titan frameworks.</div><div class="result-attr">Titan member · verified</div></div>
+      <div class="result"><div class="result-num">7× CM3</div><div class="result-desc">Profit increase on one product. Revenue $2k to $49k, TACoS from 29% to 20%, under 60 days.</div><div class="result-attr">Titan member · verified</div></div>
+      <div class="result"><div class="result-num">$130k/mo</div><div class="result-desc">Projected revenue from 2 products Graeme designed in one afternoon at China Magic factory visits.</div><div class="result-attr">Graeme · China Magic member</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">What joining looks like</div>
+    <div class="page-h2">Day one to <em>day thirty.</em></div>
+    <p class="body-text">The mandate is ROI before day 30.</p>
+    <div class="onboard">
+      <div class="step"><div class="step-time">Day 1</div><div class="step-text">Titan AI live. Tools active. All channels and playbooks unlocked. Success coach assigned.</div></div>
+      <div class="step"><div class="step-time">Week 1</div><div class="step-text">Goals locked. Accountability pod connected. Group confirmed. First huddle.</div></div>
+      <div class="step highlight"><div class="step-time">Week 2</div><div class="step-text">1:1 with your leader. Walk out with a built 90-day plan — on paper.</div></div>
+      <div class="step"><div class="step-time">Monthly</div><div class="step-text">Coach check-in. Masterclass drops. Continuous huddle and workparty cadence.</div></div>
+      <div class="step highlight"><div class="step-time">Quarterly</div><div class="step-text">Strategy session with leader. Next 90-day plan locked. Your operating rhythm.</div></div>
+    </div>
+  </div>
+
+  <div class="lite-note">
+    <div class="lite-note-label">Also available — Titan Lite</div>
+    <div class="lite-note-text">Don't need the events layer? <strong style="color:var(--text)">Titan Lite</strong> gives you everything above — Titan Amazon, Titan TikTok Shop, and Titan AI — without China Magic, the annual mastermind, or quarterly 1:1s. The core programs in one membership at a lower price point. Pricing discussed on the call.</div>
+  </div>
+
+  <div class="section" style="padding:2rem 0">
+    <div class="page-h2">The application.</div>
+    <p class="body-text" style="max-width:480px">The call is not a sales pitch. We look at where you are, where you want to be in 12 months, and whether Titan is the right vehicle. If it isn't, we'll tell you.</p>
+    <div class="cta-row">
+      <a class="btn-gold" href="https://discover.titannetwork.com/enrol" target="_blank">Apply to Titan Omni →</a>
+      <a class="btn-outline" href="https://api.leadconnectorhq.com/widget/bookings/titan-network-intro" target="_blank">Book a call first</a>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:1rem">14-day money-back guarantee · payment plans available · verified sellers only</p>
+  </div>
+
+  <div class="footer">
+    <div class="footer-links">
+      <button class="footer-link" onclick="showPage('home')">Home</button>
+      <button class="footer-link" onclick="showPage('compare')">Compare all offers</button>
+      <a class="footer-link" href="https://chinamagictrip.com/" target="_blank">China Magic</a>
+    </div>
+    <div class="footer-copy">© Titan Network</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ AMAZON ═══════════════════════════════════════ -->
+<div class="page" id="page-amazon">
+<div class="wrap">
+
+  <div class="section" style="padding-top:2.5rem">
+    <div class="eyebrow">Titan Amazon</div>
+    <div class="page-h1">The structured scaling<br>system for serious<br><em>Amazon operators.</em></div>
+    <p class="lead">A structured combination of frameworks, live coaching, peer groups, AI tools, and a platform built for Amazon and Shopify sellers who are past the guesswork stage and want a system they can trust.</p>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">What this is — and isn't</div>
+    <div class="honest">
+      <p>Titan Amazon is not a course. There is a playbook and masterclass library — but the program is built around live coaching, peer groups, and active participation. Members who treat it as a content library get far less from it than those who show up consistently.</p>
+      <p>It is not a done-for-you service. The frameworks, AI tools, and coaching give you the clarity and the system — but you and your team execute. What it is: a structured operating environment for Amazon and Shopify sellers who want to move faster and be surrounded by people at and above their level.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Who it's for</div>
+    <div class="fit-grid">
+      <div class="fit-col">
+        <div class="fit-label" style="color:#4CAF50">Good fit</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Live Amazon brand with consistent revenue</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Want a framework and system — not just tactics</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Will engage weekly — huddles, workparties, your pod</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>6 to 8 figures — any stage within that range</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Want Shopify as part of your channel mix</div>
+      </div>
+      <div class="fit-col">
+        <div class="fit-label" style="color:var(--text-muted)">Not the right fit</div>
+        <div class="fit-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Haven't launched a product yet</div>
+        <div class="fit-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Want account management — this is coaching</div>
+        <div class="fit-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Service providers or aggregators</div>
+        <div class="fit-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Looking to consume content passively</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Your peer group</div>
+    <div class="page-h2">Placed where <em>you actually are.</em></div>
+    <p class="body-text">You're not in a general community with everyone. You're placed in a group matched to your revenue stage — your huddles and peer discussions are calibrated to where you are right now.</p>
+    <div class="groups">
+      <div class="group"><div class="group-rev">$100k+</div><div class="group-name">Just Launched</div><div class="group-desc">First product live. Launch execution, early PPC, product-market fit.</div></div>
+      <div class="group"><div class="group-rev">Establishing</div><div class="group-name">Phase 2</div><div class="group-desc">Past launch, building toward consistent scale. Systems, profitability, expansion.</div></div>
+      <div class="group"><div class="group-rev">7 figures</div><div class="group-name">Scaling 7-fig</div><div class="group-desc">Active scaling. TACoS, team, channel expansion.</div></div>
+      <div class="group"><div class="group-rev">8 figures</div><div class="group-name">Elite operators</div><div class="group-desc">Exits, capital, partnerships, diversification.</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">What's included</div>
+    <div class="comp-list">
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-book"></i></div>
+        <div>
+          <div class="comp-name">TitanOS playbook — Amazon and Shopify</div>
+          <div class="comp-what">Documented framework covering PPC 3.0, product development, listing optimisation, team building, operations, and Shopify. Updated continuously as the platform changes.</div>
+          <div class="comp-note">PPC 3.0 is the AI-era update — built for how Amazon's algorithm works now including Rufus-era demand capture. Replaces PPC 1.0 and 2.0 which are no longer the right approach.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-calendar"></i></div>
+        <div>
+          <div class="comp-name">Weekly group huddles</div>
+          <div class="comp-what">Twice-weekly sessions with your peer group — same revenue stage, facilitated by an active Titan leader. Two time options per week for timezone flexibility. Your current challenge is the agenda.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-chalkboard"></i></div>
+        <div>
+          <div class="comp-name">8 weekly workparties</div>
+          <div class="comp-what">Live expert-led sessions every week. Pick the ones relevant to your current bottleneck.</div>
+        </div>
+      </div>
+    </div>
+    <div class="wp-grid">
+      <div class="wp"><i class="ti ti-chart-bar"></i><div><div class="wp-name">PPC — beginner + advanced</div><div class="wp-desc">Separate tracks matched to your level</div></div></div>
+      <div class="wp"><i class="ti ti-cpu"></i><div><div class="wp-name">AI — beginner + advanced</div><div class="wp-desc">Titan AI and broader AI in your workflow</div></div></div>
+      <div class="wp"><i class="ti ti-plane"></i><div><div class="wp-name">Sourcing</div><div class="wp-desc">China, supply chain, COGS — Lyden leads</div></div></div>
+      <div class="wp"><i class="ti ti-shopping-bag"></i><div><div class="wp-name">Shopify launch</div><div class="wp-desc">Building and scaling your Shopify channel</div></div></div>
+      <div class="wp"><i class="ti ti-box"></i><div><div class="wp-name">Product R&D</div><div class="wp-desc">Development, differentiation, opportunity</div></div></div>
+      <div class="wp"><i class="ti ti-eye"></i><div><div class="wp-name">Conversion</div><div class="wp-desc">Listing optimisation, creative, CVR</div></div></div>
+      <div class="wp"><i class="ti ti-rocket"></i><div><div class="wp-name">Launches</div><div class="wp-desc">Launch strategy, ranking, early PPC</div></div></div>
+      <div class="wp"><i class="ti ti-trending-up"></i><div><div class="wp-name">Titan X</div><div class="wp-desc">Exits, capital, partnerships</div></div></div>
+    </div>
+    <div class="comp-list" style="margin-top:8px">
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-cpu"></i></div>
+        <div>
+          <div class="comp-name">Titan AI + Titan Tools</div>
+          <div class="comp-what">Live API connection to your Amazon store. Operator-grade frameworks. Full team access. BPM profitability dashboard, rank tracker, keyword research, market analysis.</div>
+          <div class="comp-note">Same full access as every other Titan program — no restricted tier.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-clock"></i></div>
+        <div>
+          <div class="comp-name">Onboarding 1:1 strategy session</div>
+          <div class="comp-what">1:1 with your Titan leader in week two. Where you are, where you want to be in 12 months, and a built 90-day execution plan — locked before the call ends. Leader matched to your revenue stage.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-heart-handshake"></i></div>
+        <div>
+          <div class="comp-name">Accountability pod</div>
+          <div class="comp-what">Three sellers at your stage and time zone. Weekly check-in on your plan. Seven years of data: members in pods are 2× more likely to hit their goals.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-user-check"></i></div>
+        <div>
+          <div class="comp-name">Success coach</div>
+          <div class="comp-what">Assigned day one. Monthly check-ins against your 90-day plan. Keeps you on right priorities. Escalates to your leader when needed.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-player-play"></i></div>
+        <div>
+          <div class="comp-name">Masterclass library</div>
+          <div class="comp-what">Amazon, Shopify, PPC, product development, operations, exits. Pruned regularly — outdated content is removed. What's there is current.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Shopify — included</div>
+    <div class="page-h2">Why Shopify is <em>part of this.</em></div>
+    <div class="honest">
+      <p>Shopify is included because an Amazon-only brand has a structural limit — you don't own the customer. Amazon owns the relationship, the data, and the repeat purchase. If you want to exit at a meaningful multiple, or build something with durable value, you need diversified revenue.</p>
+      <p>Shopify is where you own the customer, the list, the margin, and the relationship. The Shopify framework inside Titan Amazon is actively expanding — same depth of playbook, workparties, and AI integration as Amazon. Included now and getting deeper.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Results</div>
+    <div class="result-grid">
+      <div class="result"><div class="result-num">176% YoY</div><div class="result-desc">Revenue growth in 12 months. $500k to $1.3M implementing Titan frameworks.</div><div class="result-attr">Titan member · verified</div></div>
+      <div class="result"><div class="result-num">7× CM3</div><div class="result-desc">Profit on one product. $2k to $49k revenue, TACoS 29% to 20%, under 60 days.</div><div class="result-attr">Titan member · verified</div></div>
+    </div>
+    <div class="proof-bar" style="margin-top:8px">
+      <div class="proof-item"><div class="proof-num">$7.5M+</div><div class="proof-label">Owned brand revenue YTD 2026 · 74.6% CM1</div></div>
+      <div class="proof-item"><div class="proof-num">336</div><div class="proof-label">Trustpilot reviews · 4.6 average</div></div>
+      <div class="proof-item"><div class="proof-num">14</div><div class="proof-label">Active operator leaders</div></div>
+      <div class="proof-item"><div class="proof-num">2×</div><div class="proof-label">More likely to hit goals in accountability pod</div></div>
+    </div>
+  </div>
+
+  <div class="section" style="padding:2rem 0">
+    <div class="page-h2">The application.</div>
+    <p class="body-text" style="max-width:480px">Pricing is tailored to your goals and stage — discussed on the call. If it isn't the right fit, we'll tell you that.</p>
+    <div class="cta-row">
+      <a class="btn-gold" href="https://discover.titannetwork.com/enrol" target="_blank">Apply to Titan Amazon →</a>
+      <a class="btn-outline" href="https://api.leadconnectorhq.com/widget/bookings/titan-network-intro" target="_blank">Book a call first</a>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:1rem">14-day money-back guarantee · payment plans available · verified sellers only</p>
+    <div style="margin-top:1rem;padding:1rem 1.25rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text-muted)">
+      <i class="ti ti-info-circle" style="color:var(--text-muted);margin-right:6px"></i>Want Amazon and TikTok Shop together? <button onclick="showPage('omni')" style="background:none;border:none;font-family:inherit;font-size:13px;color:var(--text-gold);cursor:pointer;text-decoration:underline">See Titan Lite and Titan Omni →</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-links">
+      <button class="footer-link" onclick="showPage('home')">Home</button>
+      <button class="footer-link" onclick="showPage('compare')">Compare all offers</button>
+      <button class="footer-link" onclick="showPage('omni')">Titan Omni</button>
+    </div>
+    <div class="footer-copy">© Titan Network</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ TIKTOK ═══════════════════════════════════════ -->
+<div class="page" id="page-tiktok">
+<div class="wrap">
+
+  <div class="section" style="padding-top:2.5rem">
+    <div class="eyebrow">Titan TikTok Shop</div>
+    <div class="page-h1">A dedicated TikTok Shop<br>program. Built from<br><em>the ground up.</em></div>
+    <p class="lead">Titan TikTok Shop is a standalone program for operators building or scaling on TikTok Shop. It has its own TitanOS playbook, its own masterclass library, its own workparties, and its own coaching. None of it is repurposed from the Amazon program.</p>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">The strategic case</div>
+    <div class="page-h2">Not hype. <em>Mechanism.</em></div>
+    <div class="honest">
+      <p>Your competitors who moved to TikTok Shop are generating 30–50% more demand off platform. That demand creates a halo effect — it drives branded search on Amazon, increases direct search, and compounds organic rank. The result: they spend less on PPC per unit sold and outrank you on terms you've held for years.</p>
+      <p>You're paying more in PPC to compete with a halo effect you're not creating. Titan can see this in the account data of members who moved versus those who haven't. The question isn't whether to be on TikTok Shop — it's whether you build that capability now or in two years when the advantage has compounded.</p>
+    </div>
+    <div class="card-grid-2" style="margin-top:1.25rem">
+      <div class="card"><div class="proof-num">30–50%</div><div style="font-size:11px;color:var(--text-muted);margin-top:3px">Additional demand generated off Amazon by active TikTok Shop operators — flowing back as branded and direct search</div></div>
+      <div class="card"><div class="proof-num">2×</div><div style="font-size:11px;color:var(--text-muted);margin-top:3px">Conversion uplift from AI-sourced traffic observed across Titan's own portfolio over 12 months</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Who it's for</div>
+    <div class="fit-grid">
+      <div class="fit-col">
+        <div class="fit-label" style="color:#4CAF50">Good fit</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Active brand owner wanting demand generation off Amazon</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Product with margin — TikTok Shop economics require it</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Willing to build a content operation or have a team member who will</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Want coaching from people actively running TikTok Shop now</div>
+      </div>
+      <div class="fit-col">
+        <div class="fit-label" style="color:var(--text-muted)">Not the right fit</div>
+        <div class="fit-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Looking for a passive income channel — TikTok Shop requires active content</div>
+        <div class="fit-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Margins too thin to absorb TikTok Shop fee structure</div>
+        <div class="fit-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>No validated product on any channel yet</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">What's included</div>
+    <div class="comp-list">
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-book"></i></div>
+        <div>
+          <div class="comp-name">TikTok Shop TitanOS playbook</div>
+          <div class="comp-what">Built specifically for TikTok Shop — content strategy, product selection, conversion optimisation, creator and affiliate strategy, scaling mechanics.</div>
+          <div class="comp-note">TikTok Shop has fundamentally different demand mechanics to Amazon. Content drives discovery. Creator relationships drive volume. The playbook is built around how the channel actually works.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-chalkboard"></i></div>
+        <div>
+          <div class="comp-name">Dedicated TikTok Shop workparties</div>
+          <div class="comp-what">Live sessions covering content creation, hooks, conversion, creator outreach, product launches, and platform updates. Run by operators actively selling on TikTok Shop now.</div>
+          <div class="comp-note">TikTok Shop moves fast. What worked three months ago may not be the right approach today. The workparties keep you current — not teaching a fixed curriculum.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-player-play"></i></div>
+        <div>
+          <div class="comp-name">TikTok Shop masterclass library</div>
+          <div class="comp-what">Platform mechanics, content strategy, creator economics, scaling case studies. Pruned regularly — outdated content removed. What's there is current and applicable.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-users"></i></div>
+        <div>
+          <div class="comp-name">Weekly group huddles</div>
+          <div class="comp-what">Twice-weekly sessions with TikTok Shop operators at your stage. Facilitated by a Titan leader actively running TikTok Shop. Your current challenges — in a room where others have faced the same ones.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-cpu"></i></div>
+        <div>
+          <div class="comp-name">Titan AI + Titan Tools</div>
+          <div class="comp-what">Full Titan AI access — same as every other program. Live Amazon API connection, operator-grade context, full team access. Titan Tools included.</div>
+          <span class="comp-tag muted">Same access as all Titan programs</span>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-clock"></i></div>
+        <div>
+          <div class="comp-name">Onboarding 1:1 strategy session</div>
+          <div class="comp-what">1:1 with your Titan leader in week two. Current position, 12-month goal, 90-day execution plan built and locked before the call ends.</div>
+          <div class="comp-note">Most members who stall in the first 90 days tried to do too many things at once. The 1:1 prevents that — a focused plan, locked before you start executing.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Be direct about this</div>
+    <div class="page-h2">TikTok Shop is <em>an active channel.</em></div>
+    <div class="honest">
+      <p>TikTok Shop requires consistent content output, active creator relationship management, and rapid iteration based on what the algorithm rewards week to week. The operators winning on TikTok Shop are running it as a content operation — not a product listing exercise.</p>
+      <p>The program gives you the frameworks and coaching to do this efficiently. But it cannot do the content for you. If you're not willing to build a content operation, TikTok Shop will not perform regardless of which program you join.</p>
+    </div>
+  </div>
+
+  <div class="section" style="padding:2rem 0">
+    <div class="page-h2">The application.</div>
+    <p class="body-text" style="max-width:480px">Pricing discussed on the call. If it's not the right fit, we'll tell you and point you toward what is.</p>
+    <div class="cta-row">
+      <a class="btn-gold" href="https://discover.titannetwork.com/enrol" target="_blank">Apply to Titan TikTok Shop →</a>
+      <a class="btn-outline" href="https://api.leadconnectorhq.com/widget/bookings/titan-network-intro" target="_blank">Book a call first</a>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:1rem">14-day money-back guarantee · payment plans available · verified sellers only</p>
+    <div style="margin-top:1rem;padding:1rem 1.25rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text-muted)">
+      <i class="ti ti-info-circle" style="margin-right:6px"></i>Want Amazon alongside TikTok Shop? <button onclick="showPage('omni')" style="background:none;border:none;font-family:inherit;font-size:13px;color:var(--text-gold);cursor:pointer;text-decoration:underline">See Titan Lite and Titan Omni →</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-links">
+      <button class="footer-link" onclick="showPage('home')">Home</button>
+      <button class="footer-link" onclick="showPage('compare')">Compare all offers</button>
+      <button class="footer-link" onclick="showPage('omni')">Titan Omni</button>
+    </div>
+    <div class="footer-copy">© Titan Network</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ TITAN AI ═══════════════════════════════════════ -->
+<div class="page" id="page-ai">
+<div class="wrap">
+
+  <div class="section" style="padding-top:2.5rem">
+    <div class="eyebrow">Titan AI</div>
+    <div class="page-h1">Not another AI tool.<br><em>Your business,</em><br>connected and executing.</div>
+    <p class="lead">Titan AI connects directly to your live Amazon store via API. It reads your actual account data and operates within Titan's proven frameworks to help you and your team execute — not just analyse.</p>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">The problem with generic AI</div>
+    <div class="page-h2">Why most Amazon AI tools <em>don't actually help.</em></div>
+    <p class="body-text">90% of Amazon sellers say they use AI. Only 27% have it in their actual workflows. The gap exists because most tools give you analysis without operator judgement.</p>
+    <div class="ai-compare">
+      <div class="ai-col">
+        <div class="ai-col-label" style="color:var(--text-muted)"><i class="ti ti-robot"></i>Generic AI + Amazon skill</div>
+        <div class="ai-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Stock Amazon API data — same as every competitor</div>
+        <div class="ai-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Reads data but lacks operator judgement</div>
+        <div class="ai-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Internet-average advice — optimised for the median seller</div>
+        <div class="ai-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Misses how PPC, rank, reviews, and inventory interact</div>
+        <div class="ai-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Sounds confident. Doesn't run the business.</div>
+      </div>
+      <div class="ai-col">
+        <div class="ai-col-label" style="color:#4CAF50"><i class="ti ti-cpu"></i>Titan AI</div>
+        <div class="ai-item"><i class="ti ti-check" style="color:#4CAF50"></i>Live API connection to your actual store — your numbers</div>
+        <div class="ai-item"><i class="ti ti-check" style="color:#4CAF50"></i>Operates within Titan's proven frameworks — tested on real brands</div>
+        <div class="ai-item"><i class="ti ti-check" style="color:#4CAF50"></i>Understands how PPC, rank, conversion, and inventory connect</div>
+        <div class="ai-item"><i class="ti ti-check" style="color:#4CAF50"></i>Self-updating — context refreshes as the network learns what works</div>
+        <div class="ai-item"><i class="ti ti-check" style="color:#4CAF50"></i>Full team access — everyone operates from the same intelligence</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">How it works</div>
+    <div class="comp-list">
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-plug-connected"></i></div>
+        <div>
+          <div class="comp-name">Live Amazon store connection</div>
+          <div class="comp-what">Connects via API to your live Amazon account. Reads your actual PPC data, TACoS, wasted spend, keyword performance, rank movement, conversion rates, and inventory — in real time.</div>
+          <div class="comp-note">Not exported reports or third-party data. It knows your account today.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-brain"></i></div>
+        <div>
+          <div class="comp-name">Operator-grade context baked in</div>
+          <div class="comp-what">Titan's frameworks, playbooks, and operator judgement are embedded into how Titan AI reasons. PPC 3.0, TitanOS, the States and Drivers lifecycle model — these are the foundation it reasons from, not prompts you type.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-player-play"></i></div>
+        <div>
+          <div class="comp-name">Execution, not just insight</div>
+          <div class="comp-what">Gap analysis, ngram analysis, wasted ad spend identification, listing optimisation, 90-day planning — executable outputs, not reports. The goal is compressing the time from insight to action.</div>
+          <div class="comp-note">"The secret to scaling a business is how fast you turn an insight into action. We've solved that in the frameworks. Then we use AI to execute." — Dan, Titan co-founder</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-users"></i></div>
+        <div>
+          <div class="comp-name">Full team access</div>
+          <div class="comp-what">Your whole team gets access — every member operates from the same intelligence, frameworks, and 90-day plan. You don't have to be in the room for every decision.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">The framework behind it</div>
+    <div class="page-h2">PPC 3.0 — the AI-era <em>update.</em></div>
+    <p class="body-text">Titan AI doesn't run on static rules. The PPC framework has gone through three distinct iterations — each responding to structural changes in Amazon's auction.</p>
+    <div class="ppc-grid">
+      <div class="ppc-card">
+        <div class="ppc-era">Pre-AI era</div>
+        <div class="ppc-v">PPC 1.0</div>
+        <div class="ppc-period">2022 – 2023</div>
+        <div class="ppc-item"><i class="ti ti-point"></i>Single-keyword exact match</div>
+        <div class="ppc-item"><i class="ti ti-point"></i>Stack and rank methodology</div>
+        <div class="ppc-item"><i class="ti ti-point"></i>Built for a simpler auction</div>
+      </div>
+      <div class="ppc-card">
+        <div class="ppc-era">Product type era</div>
+        <div class="ppc-v">PPC 2.0</div>
+        <div class="ppc-period">2023 – 2025</div>
+        <div class="ppc-item"><i class="ti ti-point"></i>Product Type framework</div>
+        <div class="ppc-item"><i class="ti ti-point"></i>Operator PPC foundation</div>
+        <div class="ppc-item"><i class="ti ti-point"></i>$100M+ in member sales</div>
+      </div>
+      <div class="ppc-card current">
+        <div class="ppc-era">Current · AI era</div>
+        <div class="ppc-v">PPC 3.0</div>
+        <div class="ppc-period">2026 forward</div>
+        <div class="ppc-item"><i class="ti ti-check"></i>AI-era diversified waterfall</div>
+        <div class="ppc-item"><i class="ti ti-check"></i>States and Drivers lifecycle model</div>
+        <div class="ppc-item"><i class="ti ti-check"></i>Captures Rufus-era demand</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">What's coming</div>
+    <div class="page-h2">AEO — already <em>running.</em></div>
+    <div class="aeo-box">
+      <div class="aeo-num">2×</div>
+      <div class="aeo-label">Conversion uplift from AI-sourced traffic — observed across Titan's own brands over 12 months of live AEO campaigns</div>
+      <p class="body-text" style="margin-bottom:0.75rem">Answer Engine Optimisation — positioning your brand to appear in AI-generated answers from ChatGPT, Perplexity, and Google AI overviews. When an AI recommends your product, the sale happens before the customer even visits Amazon.</p>
+      <p class="body-text" style="margin-bottom:0">Titan has been running AEO campaigns for 12 months. Perplexity and ChatGPT are already completing transactions inside the chat experience. Titan members are building for this now — ahead of the market.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Access</div>
+    <div class="page-h2">Included in <em>every program.</em></div>
+    <p class="body-text">Titan AI is included at the same level across all programs — Amazon, TikTok Shop, Lite, and Omni. No restricted tier. Full access from day one.</p>
+    <div class="access-box">
+      <div class="access-item"><i class="ti ti-check"></i>Included in all Titan programs — same access level</div>
+      <div class="access-item"><i class="ti ti-check"></i>Full team access — bring your whole team</div>
+      <div class="access-item"><i class="ti ti-check"></i>Live from day one — active immediately on joining</div>
+      <div class="access-item"><i class="ti ti-check"></i>Accessible inside both Titan Tools and the Titan platform</div>
+      <div class="access-item"><i class="ti ti-check"></i>Self-updating — context refreshes continuously</div>
+    </div>
+  </div>
+
+  <div class="section" style="padding:2rem 0">
+    <div class="page-h2">Titan AI is included <em>in every program.</em></div>
+    <p class="body-text" style="max-width:460px">You don't apply for Titan AI separately — it comes with whichever program fits your stage and goals.</p>
+    <div class="cta-row">
+      <a class="btn-gold" href="https://discover.titannetwork.com/enrol" target="_blank">Apply to Titan →</a>
+      <a class="btn-outline" href="https://api.leadconnectorhq.com/widget/bookings/titan-network-intro" target="_blank">Book a call first</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-links">
+      <button class="footer-link" onclick="showPage('home')">Home</button>
+      <button class="footer-link" onclick="showPage('compare')">Compare all offers</button>
+    </div>
+    <div class="footer-copy">© Titan Network</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ CHINA MAGIC ═══════════════════════════════════════ -->
+<div class="page" id="page-china">
+<div class="wrap">
+
+  <div class="section" style="padding-top:2.5rem">
+    <div class="eyebrow">China Magic · chinamagictrip.com</div>
+    <div class="page-h1">The sourcing trip that<br>changes your<br><em>unit economics.</em></div>
+    <p class="lead">A 12-day sourcing, manufacturing, and mastermind experience at the Canton Fair. Led by experts who have sourced 10,000+ products for Google, NBA, IKEA, and Tesco. Focused on one outcome: more profit in your business.</p>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">What it actually is</div>
+    <div class="page-h2">Not a guided tour. <em>A working trip.</em></div>
+    <div class="honest">
+      <p>Attending Canton Fair alone and attending with China Magic are fundamentally different. Alone: a very large fair, thousands of suppliers, no leverage in negotiations, no framework for identifying genuine opportunities.</p>
+      <p>With China Magic: you're backed by a team that has sourced 10,000+ products for global brands. Existing supplier relationships, factory contacts, negotiation experience. You visit factories directly. Samples made in front of you. COGS negotiated with someone in your corner who has done this at scale.</p>
+      <p>The outcome is not a better Canton Fair experience. It's a direct improvement to your unit economics — which compounds across every order you place from that point forward.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Real member outcomes</div>
+    <div class="page-h2">Specific results. <em>Real numbers.</em></div>
+    <div class="china-grid">
+      <div class="china-card"><div class="china-name">Brad</div><div class="china-num">$400,000</div><div class="china-desc">Kept annually. Reduced COGS $1/unit on a product ordered 400,000 units per year. One trip. One negotiation.</div></div>
+      <div class="china-card"><div class="china-name">Michelle</div><div class="china-num">$18,250</div><div class="china-desc">Saved per year on one SKU. New supplier at $2 less per unit at 25 units per day.</div></div>
+      <div class="china-card"><div class="china-name">Graeme</div><div class="china-num">$130k/mo</div><div class="china-desc">Projected revenue from 2 products developed in one afternoon — samples made on site at the factory.</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">What happens</div>
+    <div class="comp-list">
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-building-factory"></i></div>
+        <div>
+          <div class="comp-name">Factory visits</div>
+          <div class="comp-what">Direct visits to verified manufacturers — not showroom meetings. See production, assess quality, meet the people making your product. Factory relationships give you leverage in future negotiations and faster sampling.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-badge-discount"></i></div>
+        <div>
+          <div class="comp-name">COGS negotiation</div>
+          <div class="comp-what">Expert-led negotiation backed by relationships and volume awareness. A $1 reduction per unit on 10,000 units per year is $10,000 back annually — every year, from one negotiation.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-box"></i></div>
+        <div>
+          <div class="comp-name">Product development</div>
+          <div class="comp-what">Develop differentiated products with manufacturers — adjustments, variations, exclusivity arrangements. Samples made on site. Exclusivity at Canton Fair gives you a window to launch before competitors can order a sample.</div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-icon"><i class="ti ti-users"></i></div>
+        <div>
+          <div class="comp-name">Mastermind component</div>
+          <div class="comp-what">You're travelling and working alongside a cohort of serious ecommerce operators. The conversations outside the fair floor are a significant part of the value for many attendees — relationships that persist well beyond the trip.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Who leads it</div>
+    <div class="access-box">
+      <div class="access-item"><i class="ti ti-check"></i>10,000+ products sourced for Google, NBA, IKEA, Bed Bath & Beyond, Tesco, and Asos</div>
+      <div class="access-item"><i class="ti ti-check"></i>$500M+ in combined annual Amazon and ecommerce sales managed</div>
+      <div class="access-item"><i class="ti ti-check"></i>Multiple Amazon and ecommerce brands launched and scaled independently</div>
+      <div class="access-item"><i class="ti ti-check"></i>Established factory relationships across categories built over years at Canton Fair</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Who it's for</div>
+    <div class="fit-grid">
+      <div class="fit-col">
+        <div class="fit-label" style="color:#4CAF50">Good fit</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Ordering product at volume — savings compound at scale</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Want to reduce COGS on existing products</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Actively developing new products</div>
+        <div class="fit-item"><i class="ti ti-check" style="color:#4CAF50"></i>Can travel for 5 or 12 days in October</div>
+      </div>
+      <div class="fit-col">
+        <div class="fit-label" style="color:var(--text-muted)">Not the right fit</div>
+        <div class="fit-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Pre-revenue — the leverage points don't apply yet</div>
+        <div class="fit-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Order volumes too small for COGS negotiation to have material impact</div>
+        <div class="fit-item"><i class="ti ti-minus" style="color:var(--text-muted)"></i>Looking for general business education — this is an operational sourcing trip</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">How to access it</div>
+    <div class="page-h2">Two ways <em>to attend.</em></div>
+    <div class="card-grid-2" style="margin:1.25rem 0">
+      <div class="card gold-border">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:8px">Included</div>
+        <div style="font-size:15px;font-weight:600;color:#fff;margin-bottom:6px">Titan Omni members</div>
+        <div style="font-size:13px;color:var(--text-muted);line-height:1.6">China Magic is included in your Omni membership — significant saving vs. purchasing separately. Speak to your success coach to confirm your October 2026 spot.</div>
+      </div>
+      <div class="card">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:8px">À la carte</div>
+        <div style="font-size:15px;font-weight:600;color:#fff;margin-bottom:6px">Any qualified operator</div>
+        <div style="font-size:13px;color:var(--text-muted);line-height:1.6">Available to any serious ecommerce operator — no Titan membership required. Apply at chinamagictrip.com. Cohort size is limited.</div>
+      </div>
+    </div>
+    <div class="proof-bar">
+      <div class="proof-item"><div class="proof-num" style="font-size:16px">Oct 23–Nov 4</div><div class="proof-label">Next trip · 2026</div></div>
+      <div class="proof-item"><div class="proof-num" style="font-size:16px">5 or 12 days</div><div class="proof-label">Duration options</div></div>
+      <div class="proof-item"><div class="proof-num" style="font-size:16px">Canton Fair</div><div class="proof-label">Factory visits · mastermind</div></div>
+      <div class="proof-item"><div class="proof-num" style="font-size:16px">Limited</div><div class="proof-label">Cohort size — apply early</div></div>
+    </div>
+  </div>
+
+  <div class="section" style="padding:2rem 0">
+    <div class="cta-row">
+      <a class="btn-gold" href="https://chinamagictrip.com/" target="_blank">Apply for China Magic →</a>
+      <button class="btn-outline" onclick="showPage('omni')">China Magic included in Titan Omni</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-links">
+      <button class="footer-link" onclick="showPage('home')">Home</button>
+      <button class="footer-link" onclick="showPage('omni')">Titan Omni</button>
+      <a class="footer-link" href="https://chinamagictrip.com/" target="_blank">chinamagictrip.com</a>
+    </div>
+    <div class="footer-copy">© Titan Network</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ COMPARE ═══════════════════════════════════════ -->
+<div class="page" id="page-compare">
+<div class="wrap">
+
+  <div class="section" style="padding-top:2.5rem">
+    <div class="eyebrow">Compare all offers</div>
+    <div class="page-h1">All programs, <em>side by side.</em></div>
+    <p class="lead">Every program includes Titan AI, Titan Tools, weekly huddles, workparties, accountability pod, success coach, and onboarding 1:1. What changes is channel scope and access depth.</p>
+  </div>
+
+  <div class="section">
+    <div class="compare-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>What's included</th>
+            <th>Titan Amazon</th>
+            <th>TikTok Shop</th>
+            <th>Titan Lite</th>
+            <th>Titan Omni</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="section-row"><td colspan="5">Channels</td></tr>
+          <tr><td>Amazon</td><td><span class="check">✓</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>TikTok Shop</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>Shopify</td><td><span class="check">✓</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr class="section-row"><td colspan="5">Playbooks and content</td></tr>
+          <tr><td>TitanOS playbook</td><td>Amazon + Shopify</td><td>TikTok Shop</td><td>Both</td><td>Both</td></tr>
+          <tr><td>Masterclass library</td><td>Amazon + Shopify</td><td>TikTok Shop</td><td>Both</td><td>Both</td></tr>
+          <tr><td>Weekly workparties</td><td>8 per week</td><td>Dedicated</td><td>All tracks</td><td>All tracks</td></tr>
+          <tr class="section-row"><td colspan="5">Coaching and community</td></tr>
+          <tr><td>Weekly group huddles</td><td>By revenue group</td><td>By stage</td><td>Both channels</td><td>All channels</td></tr>
+          <tr><td>Accountability pod</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>Success coach</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span> elevated</td></tr>
+          <tr class="section-row"><td colspan="5">Strategy sessions</td></tr>
+          <tr><td>Onboarding 1:1 + 90-day plan</td><td><span class="check">✓</span> on join</td><td><span class="check">✓</span> on join</td><td><span class="check">✓</span> on join</td><td><span class="check">✓</span> on join</td></tr>
+          <tr><td>Quarterly 1:1s (4× per year)</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+          <tr class="section-row"><td colspan="5">Tools and AI</td></tr>
+          <tr><td>Titan AI — live Amazon API</td><td><span class="check">✓</span> full access</td><td><span class="check">✓</span> full access</td><td><span class="check">✓</span> full access</td><td><span class="check">✓</span> full access</td></tr>
+          <tr><td>Titan Tools suite</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>Full team access</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr class="section-row"><td colspan="5">Live events — Omni exclusive</td></tr>
+          <tr><td>China Magic sourcing trip</td><td>À la carte</td><td>À la carte</td><td>À la carte</td><td><span class="check">✓</span> included</td></tr>
+          <tr><td>Annual mastermind event</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span> included</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:10px">Pricing tailored on the call · $8k–$15k/yr depending on program · 14-day money-back guarantee · payment plans available</p>
+  </div>
+
+  <div class="section" style="padding:2rem 0">
+    <div class="page-h2">Not sure which <em>fits?</em></div>
+    <p class="body-text" style="max-width:440px">Book a call. We'll look at where you are and which program — if any — makes sense. If none of them fit, we'll tell you that.</p>
+    <div class="cta-row">
+      <a class="btn-gold" href="https://api.leadconnectorhq.com/widget/bookings/titan-network-intro" target="_blank">Book a call →</a>
+      <a class="btn-outline" href="https://discover.titannetwork.com/enrol" target="_blank">Apply directly</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-links">
+      <button class="footer-link" onclick="showPage('home')">Home</button>
+      <button class="footer-link" onclick="showPage('omni')">Titan Omni</button>
+      <button class="footer-link" onclick="showPage('amazon')">Titan Amazon</button>
+      <button class="footer-link" onclick="showPage('tiktok')">TikTok Shop</button>
+    </div>
+    <div class="footer-copy">© Titan Network</div>
+  </div>
+</div>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  const btn = document.getElementById('nav-' + id);
+  if (page) { page.classList.add('active'); window.scrollTo(0, 0); }
+  if (btn) btn.classList.add('active');
+}
+document.getElementById('nav-home').classList.add('active');
+</script>
+</body>
+</html>
